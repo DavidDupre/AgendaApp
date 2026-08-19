@@ -1,0 +1,47 @@
+<ion-content class="login-content">
+  <div class="center-container">
+    <div class="login-form">
+      <h1 class="form-title">Crear cuenta</h1>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Nombre</ion-label>
+        <ion-input [(ngModel)]="name" class="custom-input"></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input
+          type="email"
+          [(ngModel)]="email"
+          class="custom-input"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="password"
+          class="custom-input"
+        ></ion-input>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        color="primary"
+        class="login-btn"
+        (click)="register()"
+        >CREAR CUENTA</ion-button
+      >
+
+      <div class="create-account">
+        <p>
+          ¿Ya tienes cuenta?
+          <a href="#" (click)="$event.preventDefault(); goToLogin($event)"
+            >Iniciar sesión</a
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+</ion-content>

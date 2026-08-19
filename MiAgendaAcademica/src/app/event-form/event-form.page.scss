@@ -1,0 +1,193 @@
+.event-form-content {
+  --background: #f8f9fa;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+}
+
+.form-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-section {
+  margin-bottom: 24px;
+}
+
+.section-label {
+  display: block;
+  color: #333333;
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+/* Inputs personalizados */
+.input-item {
+  --background: #f8f9fa;
+  --border-radius: 8px;
+  --inner-padding-end: 16px;
+  --padding-start: 16px;
+  --min-height: 56px;
+  margin-bottom: 0;
+  
+  --border-color: #e0e0e0;
+  --border-width: 1px;
+  --border-style: solid;
+}
+
+.custom-input {
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: transparent;
+  color: #333333;
+  font-size: 16px;
+  
+  &::placeholder {
+    color: #999;
+    opacity: 1;
+  }
+}
+
+.custom-select {
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: transparent;
+  width: 100%;
+  
+  &::part(placeholder),
+  &::part(text) {
+    color: #333333;
+    font-size: 16px;
+  }
+  
+  &::part(icon) {
+    color: #666;
+  }
+}
+
+/* DateTime personalizado */
+.datetime-container {
+  position: relative;
+}
+
+.datetime-item {
+  --background: #f8f9fa;
+  cursor: pointer;
+  
+  &:hover {
+    --background: #e8f0fe;
+  }
+}
+
+.datetime-label {
+  color: #333333;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.datetime-value {
+  color: #666;
+  font-size: 14px;
+}
+
+.hidden-datetime {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Botones mejorados */
+.form-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.form-buttons ion-button {
+  width: 220px;
+  max-width: 100%;
+}
+
+.action-btn {
+  --border-radius: 8px;
+  --box-shadow: none;
+  height: 48px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.cancel-btn {
+  --border-width: 2px;
+  --border-color: #dcdfe6;
+  --color: #606266;
+  
+  &:hover {
+    --background: #f5f7fa;
+  }
+}
+
+.save-btn {
+  --background: #4285f4;
+  --background-activated: #3367d6;
+  --background-hover: #3367d6;
+  
+  &:disabled {
+    --background: #c0c4cc;
+    --background-activated: #c0c4cc;
+    --background-hover: #c0c4cc;
+  }
+}
+
+/* Quitar estilos por defecto no deseados */
+ion-item {
+  --inner-border-width: 0;
+}
+
+/* Estilos específicos para la app */
+@media (max-width: 768px) {
+  .form-container {
+    padding: 16px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  
+  .event-form-content {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+  }
+  
+  .input-item {
+    --min-height: 52px;
+    --inner-padding-end: 12px;
+    --padding-start: 12px;
+  }
+  
+  .form-buttons {
+    padding: 0 8px;
+  }
+  
+  .action-btn {
+    height: 52px;
+    font-size: 16px;
+  }
+}
+
+/* Para web específicamente */
+@media (min-width: 769px) {
+  .form-container {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+}

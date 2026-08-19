@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Calendario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="calendar-content">
+  <div class="calendar-container">
+    <!-- Header del calendario -->
+    <div class="calendar-header">
+      <h1 class="calendar-title">Calendario — Noviembre 2025</h1>
+    </div>
+
+    <!-- Vista de día con eventos -->
+    <div class="day-view">
+      <!-- Lista de horas con eventos -->
+      <div class="time-list">
+        <div class="time-slot" *ngFor="let ev of events">
+          <div class="hour-section">
+            <span class="hour-label"
+              >{{ ev.dateTime ? (ev.dateTime | date:'HH:mm') : (ev.time || '')
+              }}</span
+            >
+            <div class="event-card" (click)="onEventClick(ev)">
+              <div class="event-badge" [ngClass]="ev.type"></div>
+              <div class="event-info">
+                <div class="event-title">{{ ev.type }}: {{ ev.title }}</div>
+                <div class="event-time">
+                  {{ ev.dateTime ? (ev.dateTime | date:'HH:mm - dd/MM/yyyy') :
+                  '' }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horas vacías -->
+        <div class="time-slot" *ngFor="let hour of emptyHours">
+          <div class="hour-section">
+            <span class="hour-label">{{ hour }}:00</span>
+            <div class="empty-slot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón simple para agregar evento -->
+  <div class="add-event-btn" (click)="goToEventForm()">
+    <ion-icon name="add-outline"></ion-icon>
+  </div>
+</ion-content>

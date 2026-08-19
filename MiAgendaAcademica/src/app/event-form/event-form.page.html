@@ -1,0 +1,118 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Crear / Editar Evento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="event-form-content">
+  <div class="form-container">
+    <form (ngSubmit)="saveEvent()" #eventForm="ngForm">
+      <!-- Título -->
+      <div class="form-section">
+        <ion-label class="section-label">Título</ion-label>
+        <ion-item class="input-item">
+          <ion-input
+            type="text"
+            [(ngModel)]="event.title"
+            name="title"
+            required
+            placeholder="Ingresa el título del evento"
+            class="custom-input"
+          >
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Tipo -->
+      <div class="form-section">
+        <ion-label class="section-label">Tipo</ion-label>
+        <ion-item class="input-item">
+          <ion-select
+            [(ngModel)]="event.type"
+            name="type"
+            required
+            class="custom-select"
+            interface="action-sheet"
+          >
+            <ion-select-option value="clase">Clase</ion-select-option>
+            <ion-select-option value="tarea">Tarea</ion-select-option>
+            <ion-select-option value="examen">Examen</ion-select-option>
+            <ion-select-option value="entrega">Entrega</ion-select-option>
+            <ion-select-option value="otro">Otro</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- Fecha y Hora -->
+      <div class="form-section">
+        <ion-label class="section-label">Fecha y Hora</ion-label>
+        <div class="datetime-container">
+          <ion-item class="input-item datetime-item" (click)="togglePicker()">
+            <ion-label class="datetime-label"
+              >Seleccionar fecha y hora</ion-label
+            >
+            <ion-text class="datetime-value"
+              >{{ getFormattedDateTime() }}</ion-text
+            >
+            <ion-icon name="calendar-outline" slot="end"></ion-icon>
+          </ion-item>
+
+          <ion-datetime
+            *ngIf="showPicker"
+            #dateTimePicker
+            [(ngModel)]="event.dateTime"
+            name="dateTime"
+            presentation="date-time"
+            required
+          ></ion-datetime>
+        </div>
+      </div>
+
+      <!-- Recordatorio -->
+      <div class="form-section">
+        <ion-label class="section-label">Recordatorio</ion-label>
+        <ion-item class="input-item">
+          <ion-select
+            [(ngModel)]="event.reminder"
+            name="reminder"
+            class="custom-select"
+            interface="action-sheet"
+          >
+            <ion-select-option value="none">Sin recordatorio</ion-select-option>
+            <ion-select-option value="5min">5 minutos antes</ion-select-option>
+            <ion-select-option value="15min"
+              >15 minutos antes</ion-select-option
+            >
+            <ion-select-option value="30min"
+              >30 minutos antes</ion-select-option
+            >
+            <ion-select-option value="1h">1 hora antes</ion-select-option>
+            <ion-select-option value="1d">1 día antes</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- Botones -->
+      <div class="form-buttons">
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="medium"
+          class="action-btn cancel-btn"
+          (click)="cancel()"
+        >
+          CANCELAR
+        </ion-button>
+        <ion-button
+          expand="block"
+          color="primary"
+          class="action-btn save-btn"
+          type="submit"
+          [disabled]="!eventForm.valid"
+        >
+          GUARDAR
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

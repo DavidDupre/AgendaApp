@@ -1,0 +1,64 @@
+/.github
+
+# Artefactos empaquetados (superan el límite de 100 MB de GitHub)
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Binarios de Android
+*.apk
+*.aab
+*.aar
+*.keystore
+*.jks
+
+# Dependencias
+node_modules/
+.npm/
+.yarn/
+
+# Builds de Angular / Ionic
+/MiAgendaAcademica/www/
+/MiAgendaAcademica/dist/
+/MiAgendaAcademica/.angular/
+/MiAgendaAcademica/out-tsc/
+
+# Builds de Android / Gradle
+/MiAgendaAcademica/android/build/
+/MiAgendaAcademica/android/app/build/
+/MiAgendaAcademica/android/.gradle/
+/MiAgendaAcademica/android/local.properties
+/MiAgendaAcademica/android/captures/
+/MiAgendaAcademica/android/.idea/
+
+# Capacitor
+/MiAgendaAcademica/android/app/src/main/assets/public/
+/MiAgendaAcademica/android/app/src/main/assets/capacitor.config.json
+/MiAgendaAcademica/android/app/src/main/assets/capacitor.plugins.json
+
+# Tests y cobertura
+/MiAgendaAcademica/coverage/
+/MiAgendaAcademica/.nyc_output/
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+google-services.json
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*

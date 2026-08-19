@@ -1,0 +1,7 @@
+{
+  "name": "MiAgendaAcademica",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,202 @@
+.calendar-content {
+  --background: #f8f9fa;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+}
+
+.calendar-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.calendar-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.calendar-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+/* Vista de día */
+.day-view {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.time-list {
+  padding: 0;
+}
+
+.time-slot {
+  border-bottom: 1px solid #e8ecef;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.hour-section {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  gap: 16px;
+}
+
+.hour-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  min-width: 50px;
+  text-align: right;
+}
+
+/* Tarjeta de evento */
+.event-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #4285f4;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #e8f0fe;
+    transform: translateX(4px);
+  }
+}
+
+.event-badge {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  
+  &.clase {
+    background: #4285f4;
+  }
+  
+  &.reunion {
+    background: #fbbc05;
+  }
+  
+  &.entrega {
+    background: #34a853;
+  }
+  
+  &.examen {
+    background: #ea4335;
+  }
+}
+
+.event-info {
+  flex: 1;
+}
+
+.event-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.event-time {
+  font-size: 14px;
+  color: #666;
+}
+
+.empty-slot {
+  flex: 1;
+  height: 20px;
+  background: transparent;
+}
+
+/* Botón simple para agregar evento */
+.add-event-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background: #4285f4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+  transition: all 0.3s ease;
+  z-index: 1000;
+
+  &:hover {
+    background: #3367d6;
+    transform: scale(1.1);
+  }
+}
+
+/* Estilos para móviles */
+@media (max-width: 768px) {
+  .calendar-content {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+  }
+  
+  .calendar-title {
+    font-size: 18px;
+  }
+  
+  .hour-section {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .hour-label {
+    min-width: 45px;
+    font-size: 13px;
+  }
+  
+  .event-card {
+    padding: 10px 12px;
+  }
+  
+  .event-title {
+    font-size: 15px;
+  }
+  
+  .event-time {
+    font-size: 13px;
+  }
+  
+  .add-event-btn {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hour-section {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .hour-label {
+    text-align: left;
+    min-width: auto;
+  }
+}

@@ -1,0 +1,178 @@
+.home-content {
+  --background: #f8f9fa;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+}
+
+.home-container {
+  max-width: 100%;
+}
+
+.delivery-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.delivery-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.delivery-badge {
+  background: #ff6b6b;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.delivery-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+  padding-left: 8px;
+}
+
+.calendar-section, .tasks-section {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mini-calendar, .tasks-list {
+  min-height: 120px;
+}
+
+.task-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  align-items: center;
+}
+
+.task-time {
+  min-width: 80px;
+  color: #666;
+  font-size: 13px;
+}
+
+.task-body {
+  flex: 1;
+}
+
+.task-title {
+  font-weight: 600;
+  color: #222;
+}
+
+.task-time, .task-title {
+  text-align: center;
+}
+
+.task-meta {
+  font-size: 12px;
+  color: #888;
+}
+
+/* Mini calendar styles */
+.mini-cal {
+  padding: 8px;
+}
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.cal-label { font-weight: 600; text-transform: capitalize; color: #222; }
+.cal-nav { background: none; border: none; font-size: 20px; color: #222; }
+.cal-grid { }
+.cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 12px; color: #222; margin-bottom: 4px; }
+.cal-weekdays div { text-align: center; }
+.cal-weeks { display: grid; gap: 4px; }
+.cal-week { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-day { min-height: 42px; display:flex; align-items:center; justify-content:center; position:relative; cursor:pointer; color: #222; }
+.cal-day span { display:block; text-align:center; width:100%; color: inherit; }
+.cal-day.empty { color: #ccc; cursor:default; }
+.cal-day.has-event { font-weight: 700; color: #222; }
+.cal-day .dot { width:8px; height:8px; background:#4285f4; border-radius:50%; position:absolute; bottom:6px; right:6px; }
+.cal-day.selected { background: rgba(66,133,244,0.12); border-radius:8px; }
+
+.calendar-placeholder, .empty-tasks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #e0e0e0;
+  
+  p {
+    color: #8c8c8c;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.floating-actions {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.fab-button {
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  
+  &:first-child {
+    --background: #4285f4;
+  }
+  
+  &:last-child {
+    --background: #34a853;
+  }
+}
+
+/* Estilos responsivos */
+@media (max-width: 480px) {
+  .home-content {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+  }
+  
+  .delivery-card,
+  .calendar-section,
+  .tasks-section {
+    padding: 12px;
+  }
+  
+  .floating-actions {
+    bottom: 16px;
+    right: 16px;
+  }
+}

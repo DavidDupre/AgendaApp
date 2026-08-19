@@ -1,0 +1,73 @@
+<ion-content [fullscreen]="true" class="profile-content">
+  <div class="profile-container">
+    <!-- Información del usuario -->
+    <div class="profile-section">
+      <h2 class="section-title">Perfil</h2>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Nombre</ion-label>
+        <ion-input class="custom-input" [value]="name" readonly></ion-input>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input class="custom-input" [value]="email" readonly></ion-input>
+      </ion-item>
+    </div>
+
+    <!-- Separador -->
+    <div class="separator"></div>
+
+    <!-- Cambiar contraseña -->
+    <div class="profile-section">
+      <div class="info-item">
+        <label class="info-label">Cambiar contraseña</label>
+        <div class="password-field">
+          <button ion-button class="change-pass-btn" (click)="changePassword()">
+            Cambiar
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="showChangePassword" class="change-password-form">
+        <label class="info-label">Contraseña actual</label>
+        <input type="password" [(ngModel)]="currentPassword" />
+
+        <label class="info-label">Nueva contraseña</label>
+        <input type="password" [(ngModel)]="newPassword" />
+
+        <div style="margin-top: 8px">
+          <button ion-button (click)="submitChangePassword()">Guardar</button>
+          <button
+            ion-button
+            (click)="showChangePassword = false"
+            style="margin-left: 8px"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Separador -->
+    <div class="separator"></div>
+
+    <!-- Notificaciones -->
+    <div class="profile-section">
+      <div class="toggle-item">
+        <label class="info-label">Notificaciones:</label>
+        <div class="toggle-switch">
+          <span class="toggle-text">ON</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Separador -->
+    <div class="separator"></div>
+
+    <!-- Cerrar sesión -->
+    <div class="profile-section">
+      <button class="logout-btn" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Detalle del Evento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="event-detail-content">
+  <div class="event-detail-container">
+    <!-- Título del evento -->
+    <div class="event-header">
+      <h1 class="event-title">
+        {{ event?.title || 'Entrega: Informe Final' }}
+      </h1>
+    </div>
+
+    <!-- Fecha y Hora -->
+    <div class="event-date-time">
+      <p class="date-time-text">
+        Fecha: {{ getFormattedDate() }} - Hora: {{ getFormattedTime() }}
+      </p>
+    </div>
+
+    <!-- Separador -->
+    <div class="separator"></div>
+
+    <!-- Descripción -->
+    <div class="event-description">
+      <h3 class="section-title">Descripción:</h3>
+      <p class="description-text">
+        {{ event?.description || 'Entrega final del proyecto, incluir reporte y
+        código.' }}
+      </p>
+    </div>
+
+    <!-- Separador -->
+    <div class="separator"></div>
+
+    <!-- Botones de acción -->
+    <div class="action-buttons">
+      <button class="btn edit-btn" (click)="editEvent()">Editar</button>
+      <button class="btn delete-btn" (click)="deleteEvent()">Eliminar</button>
+      <button class="btn share-btn" (click)="shareEvent()">Compartir</button>
+    </div>
+  </div>
+</ion-content>

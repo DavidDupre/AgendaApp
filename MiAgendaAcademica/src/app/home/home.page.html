@@ -1,0 +1,85 @@
+<ion-content [fullscreen]="true" class="home-content">
+  <div class="home-container">
+    <!-- Header con próxima entrega -->
+    <div class="delivery-card">
+      <div class="delivery-header">
+        <span class="delivery-badge">Pr</span>
+        <span class="delivery-text">Entrega: Informe final - 3 d</span>
+      </div>
+    </div>
+
+    <!-- Sección de calendario mini -->
+    <div class="calendar-section">
+      <h3 class="section-title">Calendario (mini)</h3>
+      <div class="mini-calendar">
+        <div class="mini-cal">
+          <div class="cal-header">
+            <button class="cal-nav" (click)="prevMonth()">‹</button>
+            <div class="cal-label">{{ calendarLabel }}</div>
+            <button class="cal-nav" (click)="nextMonth()">›</button>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-weekdays">
+              <div>Dom</div>
+              <div>Lun</div>
+              <div>Mar</div>
+              <div>Mié</div>
+              <div>Jue</div>
+              <div>Vie</div>
+              <div>Sáb</div>
+            </div>
+            <div class="cal-weeks">
+              <div class="cal-week" *ngFor="let wk of calendarWeeks">
+                <div
+                  class="cal-day"
+                  *ngFor="let cell of wk"
+                  [class.empty]="!cell.day"
+                  [class.has-event]="hasEventOn(cell.dateIso)"
+                  [class.selected]="cell.dateIso === selectedDateIso"
+                  (click)="selectDay(cell.dateIso)"
+                >
+                  <span *ngIf="cell.day">{{ cell.day }}</span>
+                  <span *ngIf="hasEventOn(cell.dateIso)" class="dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección de mis tareas -->
+    <div class="tasks-section">
+      <h3 class="section-title">Mis tareas</h3>
+      <div class="tasks-list">
+        <div *ngIf="upcoming && upcoming.length > 0">
+          <div class="task-item" *ngFor="let ev of upcoming">
+            <div class="task-time">
+              {{ ev.dateTime ? (ev.dateTime | date:'dd/MM HH:mm') : '' }}
+            </div>
+            <div class="task-body">
+              <div class="task-title">{{ ev.title }}</div>
+              <div class="task-meta">{{ ev.type }} · {{ ev.reminder }}</div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="!upcoming || upcoming.length === 0" class="empty-tasks">
+          <p>No hay tareas próximas</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones flotantes de acción -->
+    <div class="floating-actions">
+      <ion-fab-button class="fab-button" (click)="addTask()">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button class="fab-button" (click)="goToCalendar()">
+        <ion-icon name="calendar"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button class="fab-button" (click)="goToProfile()">
+        <ion-icon name="person"></ion-icon>
+      </ion-fab-button>
+    </div>
+  </div>
+</ion-content>
